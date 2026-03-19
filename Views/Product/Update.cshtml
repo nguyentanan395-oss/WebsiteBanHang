@@ -1,0 +1,95 @@
+﻿@model WebsiteBanHang.Models.Product
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg p-4">
+
+        ```
+        <h2 class="text-center text-primary mb-4">Update Product</h2>
+
+        <form asp-action="Update" method="post" enctype="multipart/form-data">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="row">
+
+                <!-- ảnh sản phẩm -->
+                <div class="col-md-4 text-center">
+
+                    <img id="previewImage"
+                         src="@Model.ImageUrl"
+                         class="img-fluid rounded mb-3"
+                         style="max-height:250px;object-fit:cover;" />
+
+                    <input type="file" name="imageUrl" class="form-control" />
+
+                </div>
+
+                <!-- thông tin sản phẩm -->
+                <div class="col-md-8">
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Name"></label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Price"></label>
+                        <input asp-for="Price" class="form-control" />
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Description"></label>
+                        <textarea asp-for="Description" class="form-control"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="CategoryId">Category</label>
+                        <select asp-for="CategoryId"
+                                asp-items="@ViewBag.Categories"
+                                class="form-control">
+                        </select>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <button type="submit" class="btn btn-success">
+                            Update
+                        </button>
+
+                        <a asp-action="Index" class="btn btn-secondary">
+                            Back
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+    ```
+
+</div>
+
+<script>
+    document.querySelector('input[type="file"]').addEventListener('change', function (event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById("previewImage").src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+</script>

@@ -1,0 +1,59 @@
+﻿@model WebsiteBanHang.Models.Product
+
+<div class="container mt-4">
+
+    <div class="card shadow-lg p-4">
+
+        <div class="row">
+
+            <!-- ảnh sản phẩm -->
+            <div class="col-md-5 text-center">
+
+                <img src="@Model.ImageUrl"
+                     class="img-fluid rounded"
+                     style="max-height:350px;object-fit:cover;">
+
+            </div>
+
+            <!-- thông tin sản phẩm -->
+            <div class="col-md-7">
+
+                <h2 class="text-primary">@Model.Name</h2>
+
+                <h4 class="text-danger fw-bold">
+                    Price: $ @Model.Price
+                </h4>
+
+                <hr>
+
+                <p>
+                    <strong>Description:</strong><br>
+                    @Model.Description
+                </p>
+
+                <p>
+                    <strong>Category:</strong>
+                    <span class="badge bg-info">
+                        @Model.Category?.Name
+                    </span>
+                </p>
+
+                <br>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    ← Back
+                </a>
+
+                <a asp-action="Update"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-warning">
+                    Edit
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
